@@ -175,7 +175,6 @@ export default function App() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-widest font-semibold text-neutral-600">
             <button onClick={() => scrollToSection('o-nas')} className="hover:text-rose-gold transition-colors cursor-pointer">O nas</button>
-            <button onClick={() => scrollToSection('oferta')} className="hover:text-rose-gold transition-colors cursor-pointer">Oferta</button>
             <button onClick={() => scrollToSection('galeria')} className="hover:text-rose-gold transition-colors cursor-pointer">Realizacje</button>
             <button onClick={() => scrollToSection('opinie')} className="hover:text-rose-gold transition-colors cursor-pointer">Opinie</button>
             <button onClick={() => scrollToSection('kontakt')} className="hover:text-rose-gold transition-colors cursor-pointer">Kontakt</button>
@@ -251,7 +250,6 @@ export default function App() {
 
                 <nav className="flex flex-col gap-5 text-sm font-semibold uppercase tracking-widest text-neutral-700 pt-8">
                   <button onClick={() => scrollToSection('o-nas')} className="text-left py-2 hover:text-rose-gold transition-colors cursor-pointer">O nas</button>
-                  <button onClick={() => scrollToSection('oferta')} className="text-left py-2 hover:text-rose-gold transition-colors cursor-pointer">Oferta</button>
                   <button onClick={() => scrollToSection('galeria')} className="text-left py-2 hover:text-rose-gold transition-colors cursor-pointer">Realizacje</button>
                   <button onClick={() => scrollToSection('opinie')} className="text-left py-2 hover:text-rose-gold transition-colors cursor-pointer">Opinie</button>
                   <button onClick={() => scrollToSection('kontakt')} className="text-left py-2 hover:text-rose-gold transition-colors cursor-pointer">Kontakt</button>
@@ -326,10 +324,10 @@ export default function App() {
                   <span>Umów wizytę</span>
                 </button>
                 <button
-                  onClick={() => scrollToSection('oferta')}
+                  onClick={() => scrollToSection('galeria')}
                   className="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-neutral-200 hover:border-neutral-800 text-neutral-800 hover:text-neutral-950 font-medium text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Sprawdź usługi</span>
+                  <span>Zobacz realizacje</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -565,124 +563,6 @@ export default function App() {
 
 
 
-      {/* OFERTA / SERVICE CATALOG SECTION */}
-      <section id="oferta" className="py-20 lg:py-28 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-rose-dark block">
-              Zatroszcz się o swoje włosy
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 tracking-tight leading-tight">
-              Oferowane Usługi
-            </h2>
-            <div className="h-1 w-12 bg-rose-gold mx-auto rounded-full" />
-            <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed font-light">
-              Każda usługa w salonie Kuźnia Fryzur opiera się na wcześniejszej indywidualnej analizie oraz doborze ekskluzywnych produktów pielęgnacyjnych, dopasowanych do Twojej urody.
-            </p>
-          </div>
-
-          {/* Catalog Filter Buttons */}
-          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-12">
-            <button
-              onClick={() => setActiveCategory('all')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer ${activeCategory === 'all' ? 'bg-neutral-950 text-white shadow-md' : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100'}`}
-            >
-              Wszystkie
-            </button>
-            <button
-              onClick={() => setActiveCategory('cut')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer ${activeCategory === 'cut' ? 'bg-neutral-950 text-white shadow-md' : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100'}`}
-            >
-              Strzyżenie
-            </button>
-            <button
-              onClick={() => setActiveCategory('color')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer ${activeCategory === 'color' ? 'bg-neutral-950 text-white shadow-md' : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100'}`}
-            >
-              Koloryzacja
-            </button>
-            <button
-              onClick={() => setActiveCategory('care')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer ${activeCategory === 'care' ? 'bg-neutral-950 text-white shadow-md' : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100'}`}
-            >
-              Pielęgnacja
-            </button>
-            <button
-              onClick={() => setActiveCategory('styling')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all cursor-pointer ${activeCategory === 'styling' ? 'bg-neutral-950 text-white shadow-md' : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100'}`}
-            >
-              Stylizacja
-            </button>
-          </div>
-
-          {/* Catalog Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredServices.map((service) => (
-                <motion.div
-                  layout
-                  key={service.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm hover:shadow-md hover:border-neutral-200 transition-all flex flex-col justify-between group"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase font-bold tracking-widest text-rose-dark bg-rose-soft/60 px-2.5 py-0.5 rounded-full">
-                        {service.category === 'cut' && 'Strzyżenie'}
-                        {service.category === 'color' && 'Koloryzacja'}
-                        {service.category === 'care' && 'Pielęgnacja'}
-                        {service.category === 'styling' && 'Stylizacja'}
-                        {service.category === 'consultation' && 'Konsultacja'}
-                      </span>
-                      <span className="text-[11px] text-neutral-400 font-mono flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {service.duration}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif text-lg text-neutral-950 tracking-wide font-semibold group-hover:text-rose-dark transition-colors">
-                      {service.name}
-                    </h3>
-                    <p className="text-xs text-neutral-500 leading-relaxed font-light line-clamp-3">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 mt-6 border-t border-neutral-50 flex items-center justify-end">
-                    <button
-                      onClick={() => handleOpenBooking(service.id)}
-                      className="px-5 py-2.5 rounded-lg bg-neutral-950 hover:bg-neutral-900 text-white font-medium text-xs tracking-wider uppercase transition-colors flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Wybierz usługę</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {/* Quick Notice Card */}
-          <div className="mt-12 bg-neutral-50 border border-neutral-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 max-w-4xl mx-auto">
-            <div className="p-3 bg-white text-rose-dark rounded-xl shrink-0">
-              <Info className="h-5 w-5" />
-            </div>
-            <div className="text-center sm:text-left space-y-1">
-              <h5 className="font-semibold text-xs uppercase tracking-wider text-neutral-900">Porada pielęgnacyjna</h5>
-              <p className="text-xs text-neutral-500 leading-relaxed font-light">
-                Do każdej koloryzacji premium rekomendujemy profesjonalny rytuał pielęgnacyjny Botox lub Saunę, by domknąć łuskę włosa i przedłużyć trwałość barwnika o dodatkowe 4-6 tygodni. Zapytaj o to Angelikę lub Kasię podczas wizyty.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
       {/* GALERIA REALIZACJI / PORTFOLIO */}
       <section id="galeria" className="py-20 lg:py-28 bg-neutral-50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -705,8 +585,7 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {GALLERY_ITEMS.map((item, index) => {
               return (
-                <motion.div
-                  layout
+                <div
                   key={item.id}
                   onClick={() => setSelectedGalleryIndex(index)}
                   className="group relative aspect-square rounded-2xl overflow-hidden bg-neutral-200 border border-neutral-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
@@ -723,7 +602,7 @@ export default function App() {
                       <Eye className="h-5 w-5 text-white" />
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -996,7 +875,7 @@ export default function App() {
 
                 <div className="rounded-2xl overflow-hidden border border-neutral-200 h-64 bg-neutral-100 shadow-inner relative">
                   <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2550.2136105899717!2d19.57575851259041!3d50.26927000027338" 
+                    src="https://maps.google.com/maps?q=Al.+1000-lecia+2B%2F7A%2C+32-300+Olkusz&t=&z=17&ie=UTF8&iwloc=&output=embed" 
                     width="100%" 
                     height="100%" 
                     style={{ border: 0 }} 
@@ -1076,7 +955,6 @@ export default function App() {
 
             <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
               <button onClick={() => scrollToSection('o-nas')} className="hover:text-rose-gold transition-colors cursor-pointer">O nas</button>
-              <button onClick={() => scrollToSection('oferta')} className="hover:text-rose-gold transition-colors cursor-pointer">Oferta</button>
               <button onClick={() => scrollToSection('galeria')} className="hover:text-rose-gold transition-colors cursor-pointer">Realizacje</button>
               <button onClick={() => scrollToSection('opinie')} className="hover:text-rose-gold transition-colors cursor-pointer">Opinie</button>
               <button onClick={() => scrollToSection('kontakt')} className="hover:text-rose-gold transition-colors cursor-pointer">Kontakt</button>
