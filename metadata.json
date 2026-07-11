@@ -1,0 +1,6 @@
+{
+  "name": "Kuźnia Fryzur Angela",
+  "description": "Profesjonalny salon fryzjerski Angelika Banyś w Olkuszu. Indywidualne podejście, wyjątkowa stylizacja i luksusowa pielęgnacja włosów.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
